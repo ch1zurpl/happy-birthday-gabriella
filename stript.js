@@ -7,7 +7,7 @@ const CONFIG = {
   bgm: "",                         // contoh: "music.mp3" (taruh di folder yang sama)
   spotifyTrackId: "https://open.spotify.com/search/Always%20Daniel%20Caesar",
   surprises: [
-    "satu tiket nonton bareng, kamu yang pilih filmnya.",
+    "i loveee youu",
     "peluk dan cium dari aku, kapan pun kamu mau.",
     "satu hari penuh dimanja, no debat!"
   ],
