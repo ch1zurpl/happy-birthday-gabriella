@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>happy birthday :3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styel.css">
+</head>
+<body>
+  <main id="app">
+    <div id="bg"></div>
+    <div id="clock"></div>
+
+    <!-- 1. LOADING -->
+    <section class="screen active" id="s-loading">
+      <p class="big">your gift is loading ..</p>
+    </section>
+
+    <!-- 2. PASSWORD -->
+    <section class="screen" id="s-pass">
+      <div class="card">
+        <div class="avatar">🧑‍💻</div>
+        <p>tebak passwordnya dulu, baru boleh masuk. hehe :p</p>
+        <div id="dots"></div>
+        <div id="pad"></div>
+        <p class="small" id="hint" style="visibility:hidden">hint: <span id="hintText"></span> 😋</p>
+      </div>
+      <div id="toast">kalo salah 2x hintnya langsung muncul xixi</div>
+    </section>
+
+    <!-- 3. HAPPY BIRTHDAY -->
+    <section class="screen" id="s-hbd">
+      <div class="emoji-big">🥳</div>
+      <h1>happy birthday <span id="nameText"></span>!</h1>
+      <button class="btn" data-next>next :3</button>
+    </section>
+
+    <!-- 4. SOMETHING FOR YOU -->
+    <section class="screen" id="s-ask">
+      <div class="emoji-big">🥺</div>
+      <p class="big">aku ada sesuatu buat kamu,<br>mau liat ngga?</p>
+      <div class="row">
+        <button class="btn" data-next>mau!! :3</button>
+        <button class="btn ghost" id="noBtn">ngga ah</button>
+      </div>
+      <p class="warn" id="warn" hidden>ga boleh pencet ini laagiii. 🔥</p>
+    </section>
+
+    <!-- 5. CAKE -->
+    <section class="screen" id="s-cake">
+      <p class="big" id="cakeText">make a wish,<br>lalu tiup lilinnya ya</p>
+      <div id="cake">
+        <div class="candles">
+          <i class="candle"><b class="flame"></b></i>
+          <i class="candle"><b class="flame"></b></i>
+          <i class="candle"><b class="flame"></b></i>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-bottom"></div>
+      </div>
+      <p class="small" id="cakeHint">tiup device kamu (izinkan mic) atau tap apinya ya</p>
+      <button class="btn" data-next hidden id="cakeNext">next :3</button>
+    </section>
+
+    <!-- 6. GAUGE -->
+    <section class="screen" id="s-gauge">
+      <div class="emoji-big">🌹</div>
+      <p class="big">seberapa sayang kamu ke aku?</p>
+      <div class="pct" id="pct">0%</div>
+      <svg viewBox="0 0 200 110" class="gauge">
+        <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#d6e8fb" stroke-width="14" stroke-linecap="round"/>
+        <path id="arc" d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#6aa9e9" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+        <g id="needle"><line x1="100" y1="100" x2="100" y2="38" stroke="#2b4a73" stroke-width="3" stroke-linecap="round"/></g>
+        <circle cx="100" cy="100" r="6" fill="#2b4a73"/>
+      </svg>
+      <button class="btn" id="gaugeBtn">ayo lagi...</button>
+      <button class="btn" data-next hidden id="gaugeNext">next :3</button>
+    </section>
+
+    <!-- 7. GIFTS -->
+    <section class="screen" id="s-gift">
+      <p class="big">ada hadiah buat kamu ..</p>
+      <p class="small">ayo tangkap! (<span id="giftCount">0</span>/3)</p>
+      <button class="gift" style="top:30%;left:14%">🎁</button>
+      <button class="gift" style="top:50%;left:68%">🎁</button>
+      <button class="gift" style="top:68%;left:28%">🎁</button>
+      <button class="btn" data-next hidden id="giftNext">next :3</button>
+    </section>
+
+    <!-- 8. SONG -->
+    <section class="screen" id="s-song">
+      <div class="emoji-big">🥰</div>
+      <p class="big">“Always” — Daniel Caesar<br><small>lagu yang selalu bikin aku mikir kamu</small></p>
+      <a class="btn" id="spotify" href="https://open.spotify.com/search/Always%20Daniel%20Caesar" target="_blank" rel="noopener">putar lagu di Spotify</a>
+      <button class="btn" data-next>next :3</button>
+    </section>
+
+    <!-- 9. BIRTHDAY CARD -->
+    <section class="screen memory-screen" id="s-note">
+      <article class="memory-card">
+        <img class="memory-image" src="assets/gabriella-illustration.jpeg" alt="Ilustrasi perempuan berambut merah muda">
+        <h2>happy birthday, cantik ♡</h2>
+        <p id="birthdayNote"></p>
+        <button class="btn" data-next>next :3</button>
+      </article>
+    </section>
+
+    <!-- 10. SWEET NOTE -->
+    <section class="screen memory-screen" id="s-note2">
+      <article class="memory-card">
+        <img class="memory-image" src="assets/gabriella-photo.jpeg" alt="Foto Gabriella">
+        <h2>my prettiest girl ♡</h2>
+        <p id="prettyNote"></p>
+        <button class="btn" data-next>one last thing :3</button>
+      </article>
+    </section>
+
+    <!-- 11. FINAL -->
+    <section class="screen" id="s-final">
+      <p class="small top">thank you for being you!</p>
+      <div id="pile"></div>
+      <button class="btn small-btn" id="restart">restart</button>
+    </section>
+
+    <footer>from yours,<br><span id="fromText"></span> <span class="avatar sm">🧑‍💻</span></footer>
+    <div id="modal" hidden>
+      <div class="card"><div class="emoji-big sm">🎁</div><h3 id="mTitle"></h3><p id="mText"></p><button class="btn" id="mClose">close</button></div>
+    </div>
+    <audio id="bgm" loop></audio>
+  </main>
+  <script src="stript.js"></script>
+</body>
+</html>
