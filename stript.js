@@ -13,7 +13,11 @@ const CONFIG = {
   ],
   note: [
     "selamat ulang tahun yaa, sayang. semoga di umur baru ini kamu selalu sehat, bahagia, dan dikelilingi hal-hal baik. aku senang bisa nemenin kamu sampai hari ini.",
-    "aku suka semua tentang kamu, bahkan hal-hal kecil yang mungkin nggak kamu sadari. buat aku, kamu selalu punya cara sendiri buat jadi cantik, manis, dan bikin aku makin sayang setiap harinya. i'm proud of you, sayang. i'll always support you no matter what."
+    `happyy birthdayyy kakak cantikkk!!!! wish u all the best yappss, terimakasih sudah lahirr di dunia ini dan bertemuu sayaaa dan menjadi orang yang selalu sayang sayangin saya setiap hari. semogaa apa yang kamu mau semua nya terwujud, selalu sehatt, dan setiap langkah mu dimudahkan yaaa!!
+
+saya sangat beruntung bisa kenal dengan kamu D. Gabriella koespadi or... should i say sayang?? hahahaha, kamu selalu berhasil membuat ku tersenyum sayang. the way you laugh, the way you calming me down when i get badmood, the way you always teach me all the good things, and the way you always be there for me. bahkan disaat saya jahil dan tengil kepadamu kamu tetap sabar dan selalu meladeni ku apapun yang terjadi mwhehehe.
+
+i'm proud of you sayang and always does, i'll always support you no matter what. and i hope, kedepan nya kita akan bareng terus, dan berbagi banyak cerita lagi. happy birthday, kakak cantik!! i love you muchh`
   ]
 };
 /* ====================================== */
@@ -137,7 +141,7 @@ function startPile(){
   const pile = $('#pile'); pile.innerHTML = ''; let n = 0;
   pileTimer = setInterval(() => {
     const c = document.createElement('div'); c.className = 'mini';
-    c.innerHTML = `<span>for you ${CONFIG.from}</span><b>i love you 💗</b>`;
+    c.innerHTML = `<span>from ${CONFIG.from}</span><b>i love you 💗</b>`;
     c.style.left = Math.random() * 60 + '%'; c.style.top = Math.random() * 75 + '%';
     c.style.transform = `rotate(${Math.random()*24 - 12}deg)`;
     pile.appendChild(c);
